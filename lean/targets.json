@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190902-4701-AlbrightMaxNormalizedLaplacianEdgeDerivative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Among all finite connected simple unweighted graphs $G$, distinct vertex pairs $\\{x,y\\}$, and eigenvalues $\\lambda$ of the normalized Laplacian of $G$, the maximum of $\\partial_{\\{x,y\\}}\\lambda$ is $1$. In particular, every such value is at most $1$ and at least one graph, pair and eigenvalue attain $1$.",
+          "title": "Maximum edge derivative of a normalized-Laplacian eigenvalue (Albright et al., Conjecture 2.20)",
+          "value": "This determines the sharp uniform upper bound for the first-order increase of a normalized-Laplacian eigenvalue when the weight of a single pair changes. It strengthens the bound $2-\\lambda$ from Theorem 2.19 for eigenvalues $\\lambda<1$."
+        },
+        "zh": {
+          "statement": "遍历所有有限连通无权简单图 $G$、互异顶点对 $\\{x,y\\}$ 和 $G$ 的归一化拉普拉斯矩阵的特征值 $\\lambda$，边导数 $\\partial_{\\{x,y\\}}\\lambda$ 的最大值为 $1$。也就是说，所有这些值均不超过 $1$，且存在一个图、一个顶点对和一个特征值使边导数等于 $1$。",
+          "title": "归一化拉普拉斯特征值边导数的最大值（Albright 等人的猜想 2.20）",
+          "value": "该命题确定改变单个顶点对的权重时，归一化拉普拉斯特征值一阶增量的最佳统一上界。当 $\\lambda<1$ 时，它改进了定理 2.19 给出的上界 $2-\\lambda$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Connor Albright",
+          "Kimberly P. Hadaway",
+          "Ari Holcombe Pomerance",
+          "Joel Jeffries",
+          "Kate J. Lorenzen",
+          "Abigail K. Nix"
+        ],
+        "locator": "arXiv:2211.01495v2, §2.4, Conjecture 2.20, printed and PDF p. 14. The derivative is defined in Lemma 2.3, equation (2.3), on p. 4.",
+        "path": "README.md",
+        "prior_credit": "Albright, Hadaway, Pomerance, Jeffries, Lorenzen and Nix stated the conjecture. They attribute the eigenspace-average formula to Aksoy, Purvine and Young. Theorem 2.19 supplies the eigenvalue-dependent upper bound and Figure 5 gives an attaining example. Trureturing contributors proved the uniform upper bound in Lean and exhibited attainment on the three-vertex path.",
+        "revision": "3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
+        "sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41"
+      },
+      "state": "preparing",
+      "target_digest": "e2be36f2b3ebb383f6be8c727af72e739e78dbf31ca4ce5c459e014ed5cd93cb"
+    }
+  }
 }
