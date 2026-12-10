@@ -24,6 +24,30 @@
           "value": "该命题确定改变单个顶点对的权重时，归一化拉普拉斯特征值一阶增量的最佳统一上界。当 $\\lambda<1$ 时，它改进了定理 2.19 给出的上界 $2-\\lambda$。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is admitted. A singleton graph supplies no distinct pair. The edge and non-edge cases both have positive weighted degrees near zero.",
+        "correspondence": {
+          "conclusion": "IsGreatest albrightDerivativeValues 1 asserts attainment of one and the bound d ≤ 1 for every admissible derivative value d.",
+          "correspondence": "Unfolding the Lean scaled coordinates gives the two squared terms and the cross term with coefficient minus two. Both means include every basis vector exactly once.",
+          "definitions": "The formalization uses the symmetric pair perturbation and weighted row degrees, the entire unperturbed eigenspace, and the singleton average from Lemma 2.3.",
+          "hypotheses": "The finite simple unweighted graph is connected, the vertices are distinct, and the real eigenvalue has positive multiplicity. Both edges and non-edges are included.",
+          "reviewer": "site-review-RlE5s_pG3KRUazBgvDqe-z-bIYQpEFyhYnN0kFS99Yk",
+          "scope": "The conjecture asks for one attained maximum across graph orders. The independent Kemeny questions in Section 3 concern the derivative of a different quantity.",
+          "source_statement": "The six authors state Conjecture 2.20 in arXiv:2211.01495v2, Section 2.4, p. 14, text lines 921–925. The global maximum of the normalized-Laplacian eigenvalue edge derivative is one."
+        },
+        "dependencies": "The source scope uses Sections 1–2, Lemma 2.3 and the context of Theorem 2.19. Target.lean uses Mathlib. The later adapter projects the bound and witness from Trureturing result at 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "domains": "Any finite connected simple unweighted graph with distinct endpoints can be relabeled by Fin n with n at least two. Real symmetry gives real eigenvalues and full orthonormal bases.",
+        "evidence": {
+          "audit_sha256": "fca053a404e3e7137935a8c0e622ac501821657f293d0bcb53f4390147664d9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "544c260ac5b7928ebec8f11bd65afa63b1962e256abb11a38580bc63778b7b9d"
+        },
+        "nonvacuity": "The original Figure 5 degree-one non-adjacent twins give derivative one at a simple eigenvalue. The fixed result provides another attainment witness at the endpoints of pathGraph 3.",
+        "preparer": "site-publication-3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
+        "reviewer": "site-review-RlE5s_pG3KRUazBgvDqe-z-bIYQpEFyhYnN0kFS99Yk",
+        "source_sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41",
+        "target_digest": "e2be36f2b3ebb383f6be8c727af72e739e78dbf31ca4ce5c459e014ed5cd93cb"
+      },
       "source": {
         "authors": [
           "Connor Albright",
@@ -39,7 +63,7 @@
         "revision": "3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
         "sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2be36f2b3ebb383f6be8c727af72e739e78dbf31ca4ce5c459e014ed5cd93cb"
     }
   }
