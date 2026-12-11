@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order-two connected graph is included. Graphs of orders zero and one supply no distinct pair.",
+      "clause": "graph-domain",
+      "conclusion": "The value set includes both adjacency cases and every graph in the source domain. The adjacency decision instance adds no mathematical restriction.",
+      "definitions": "SimpleGraph is undirected and loopless. Its real adjacency matrix has entries one on edges and zero otherwise.",
+      "dependencies": "Sections 1 and 2 give the conventions. Section 2.4 immediately before Theorem 2.19 explicitly includes edges and non-edges.",
+      "hypotheses": "Theorem 2.19 specifies connectedness. A distinct pair implies at least two vertices, so connectedness gives every vertex positive degree.",
+      "nonvacuity": "The connected three-vertex path with its two distinct endpoints supplies a case in the target domain.",
+      "quantifiers": "The conjecture ranges over graph orders and every distinct unordered pair. Relabeling the vertices by Fin n preserves the derivative value.",
+      "scope_and_credit": "This graph and pair domain belongs to Albright et al. Conjecture 2.20. The fixed Trureturing result uses the same range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real formula permits signed t near zero for a non-edge, where the weighted row degrees stay positive.",
+      "clause": "symmetric-pair-perturbation",
+      "conclusion": "The two selected entries become 1+t or t according to adjacency. At zero the matrix is the ordinary adjacency matrix.",
+      "definitions": "The two singleton matrices are the x,y and y,x matrix units. Their sum is the symmetric direction for the chosen pair.",
+      "dependencies": "Section 1 fixes the two initial weights. Section 2 describes symmetric A+tB and Figure 2 illustrates a single changing pair.",
+      "hypotheses": "The starting weight is one on an edge and zero on a non-edge. The entries are distinct because the endpoints differ.",
+      "nonvacuity": "An edge of K₂ starts at weight one and the path endpoint non-edge starts at zero. Their initial endpoint degrees are positive.",
+      "quantifiers": "Each admissible pair has one real parameter t shared by the two opposite entries, with all other entries fixed.",
+      "scope_and_credit": "Albright et al. apply the directional perturbation discussed by Aksoy, Purvine and Young to a single edge or non-edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the row sums are ordinary graph degrees. Degree-zero vertices are excluded by connectedness and the distinct-pair condition.",
+      "clause": "degree-normalization",
+      "conclusion": "albrightNormLap implements the identity minus normalized adjacency entry by entry, and the eigenspace uses that matrix at zero.",
+      "definitions": "Left and right multiplication by diagonal inverse square roots divides A i j by the product of the two row-degree square roots.",
+      "dependencies": "The matrix definition on p. 3 and the parameterized entries in Figure 2 on p. 4 specify the weighted row-degree normalization.",
+      "hypotheses": "Positive degrees at zero ensure the square-root denominators remain positive near zero. Each endpoint row sum increases by t.",
+      "nonvacuity": "In the path on three vertices the two perturbed endpoint degrees are 1+t and the degree of the middle vertex is two.",
+      "quantifiers": "The row sums of each perturbed matrix are used at both normalized-Laplacian indices for every pair and graph order.",
+      "scope_and_credit": "The normalization comes from the external paper and is the convention shared by the conjecture and the later formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the mean uses a single vector. For k>1 it uses the entire basis. The requirement k>0 excludes the zero eigenspace.",
+      "clause": "full-eigenspace",
+      "conclusion": "Every full basis supplies a candidate value. The basis independence in Lemma 2.3 identifies the values for a fixed graph, pair and eigenvalue.",
+      "definitions": "Module.End.eigenspace is the full eigenspace of the real Euclidean linear operator given by the symmetric matrix at t=0.",
+      "dependencies": "Lemma 2.3 on p. 4 specifies multiplicity k and a full orthonormal basis. Lines 199–206 record the basis-independence convention.",
+      "hypotheses": "The full basis with k positive ensures that the eigenspace contains a nonzero eigenvector and that dividing by k is valid.",
+      "nonvacuity": "Real symmetry gives orthogonal eigenspaces. The Figure 5 example specifically has a one-dimensional eigenspace at one.",
+      "quantifiers": "Every real eigenvalue of the unperturbed matrix is represented by its full space and a basis indexed by its positive dimension.",
+      "scope_and_credit": "The paper credits Aksoy, Purvine and Young for the average. The later Lean result includes basis independence and a compression trace identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The average gives one summand for a simple eigenvalue and is unchanged by switching the sign of its unit eigenvector. It also applies to a non-edge.",
+      "clause": "singleton-derivative",
+      "conclusion": "The formula has coefficient 1 minus the eigenvalue on the two squared terms and coefficient minus two on the cross term.",
+      "definitions": "The scaled endpoint coordinates divide by the square roots of the degrees. Squaring each and multiplying the pair recovers the three source denominators.",
+      "dependencies": "Equation (2.3), Observation 2.4 and the non-edge paragraph on p. 4 provide the average and its singleton interpretation.",
+      "hypotheses": "Both degrees and the basis size are positive. The coordinates and degrees in the formula come from the unperturbed graph.",
+      "nonvacuity": "At eigenvalue one the path endpoint witness has zero squared-term coefficient and the cross term supplies one.",
+      "quantifiers": "For each graph, pair and full eigenspace basis, the singleton value is the sum of k terms divided by the basis size k.",
+      "scope_and_credit": "The target uses the scalar formula. The fixed Lean result also identifies it with the two-sided derivative at zero of the normalized compressed trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is non-strict and covers equality. The endpoint eigenvalues and all positive multiplicities are in the comparison domain.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The upper-bound component of IsGreatest requires d ≤ 1 for every admissible d, giving the direction asserted in the paper.",
+      "definitions": "The set consists of the singleton derivative values from full positive-dimensional eigenspaces in the stated graph and pair domain.",
+      "dependencies": "Theorem 2.19 gives d ≤ 2 minus the eigenvalue. Conjecture 2.20 on p. 14 asserts the stronger uniform maximum of one.",
+      "hypotheses": "The threshold one is independent of the graph order, adjacency of the endpoints, eigenvalue and multiplicity.",
+      "nonvacuity": "Figure 5 gives a value equal to one for its degree-one non-edge pair. All other members also fall within the uniform comparison.",
+      "quantifiers": "The upper-bound component ranges over each member of the derivative set and thus over all admissible graphs, pairs and eigenvalues.",
+      "scope_and_credit": "Albright et al. pose the uniform claim, and the proof adapter projects the corresponding bound from the fixed Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper uses a degree-one non-adjacent twin pair. The fixed Lean certificate uses the two distinct endpoints of the three-vertex path.",
+      "clause": "attainment",
+      "conclusion": "The equality witness together with the universal bound realizes an attained maximum of one across all graph orders.",
+      "definitions": "The membership component of IsGreatest requires equality of an admissible derivative value to one.",
+      "dependencies": "Theorem 2.17 on p. 11 and Figure 5 on p. 14 give the source equality example for the maximum in Conjecture 2.20.",
+      "hypotheses": "The witness satisfies the connected graph and distinct-pair hypotheses and has positive eigenvalue multiplicity.",
+      "nonvacuity": "Figure 5 shows attainment at a simple eigenvalue of one, and the fixed Lean result gives a separate explicit basis witnessing membership.",
+      "quantifiers": "Membership of one is existential over the order, graph, distinct pair, eigenvalue, positive multiplicity and full orthonormal basis.",
+      "scope_and_credit": "Albright et al. give the source equality example. Trureturing supplies another witness in its complete proof of the same maximum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "544c260ac5b7928ebec8f11bd65afa63b1962e256abb11a38580bc63778b7b9d",
+  "repository": "lean4human/L4H-20261210-190902-4701-AlbrightMaxNormalizedLaplacianEdgeDerivative",
+  "reviewer_operation": "site-review-RlE5s_pG3KRUazBgvDqe-z-bIYQpEFyhYnN0kFS99Yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv:2211.01495v2 p. 14 lines 921–925 and the definitions on pp. 1–4 against the frozen README and Lean text. The graph and pair domain, symmetric perturbation, row-degree normalization, full eigenspace and singleton average are all represented. The two IsGreatest components cover the complete maximum claim. Theorem 2.19 gives the eigenvalue-dependent bound and Figure 5 gives attainment. The fixed Trureturing declaration covers the uniform inequality and attainment in the same domain. The related questions in Section 3 concern the Kemeny constant derivative.",
+  "source_digest": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41",
+  "target_id": "proposition"
+}

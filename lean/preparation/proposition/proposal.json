@@ -1,0 +1,116 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Among all finite connected simple unweighted graphs $G$, distinct vertex pairs $\\{x,y\\}$",
+      "id": "graph-domain",
+      "lean_fragment": "2 ≤ n ∧ G.Connected ∧ x ≠ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the chosen pair, add $t$ to the two adjacency entries $A_{xy}$ and $A_{yx}$, starting at weight $1$ for an edge and $0$ for a non-edge.",
+      "id": "symmetric-pair-perturbation",
+      "lean_fragment": "G.adjMatrix ℝ + t • (Matrix.single x y 1 + Matrix.single y x 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each $t$ use the diagonal matrix $D(t)$ of row sums of $A(t)$ in $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$.",
+      "id": "degree-normalization",
+      "lean_fragment": "1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any eigenvalue $\\lambda$ of $L(0)$ of multiplicity $k\\ge 1$ and an orthonormal basis $v_1,\\ldots,v_k$ of its full eigenspace.",
+      "id": "full-eigenspace",
+      "lean_fragment": "0 < k ∧\n    ∃ b : OrthonormalBasis (Fin k) ℝ (@albrightEigenspace n G adj x y lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the derivative at zero in the sense of Lemma 2.3 is $\\frac1k\\sum_{i=1}^{k}\\big[(1-\\lambda)\\big(v_{i,x}^2/d_x+v_{i,y}^2/d_y\\big)-2v_{i,x}v_{i,y}/\\sqrt{d_xd_y}\\big]$.",
+      "id": "singleton-derivative",
+      "lean_fragment": "(1 - lam) * (uₓ ^ 2 + uᵧ ^ 2) - 2 * uₓ * uᵧ) / k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such value is at most $1$",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "IsGreatest albrightDerivativeValues 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least one graph, pair and eigenvalue attain $1$",
+      "id": "attainment",
+      "lean_fragment": "IsGreatest albrightDerivativeValues 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
+  "reading": {
+    "en": {
+      "contribution": "Lean represents the stated maximum by membership of one in the value set and an upper bound by one for every member. It uses the singleton form of the eigenspace average in equation (2.3).",
+      "credit": "Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix pose Conjecture 2.20 and give an equality example in Figure 5. Lemma 2.3 credits Aksoy, Purvine and Young for the averaged formula. The fixed Trureturing result supplies the complete Lean proof.",
+      "motivation": "Changing one pair weight changes adjacency and both endpoint degrees. The conjecture asks for the sharp uniform upper bound on the resulting first-order change across graph orders and eigenvalues.",
+      "statement": "Among all finite connected simple unweighted graphs $G$, distinct vertex pairs $\\{x,y\\}$, and eigenvalues $\\lambda$ of the normalized Laplacian of $G$, the maximum of $\\partial_{\\{x,y\\}}\\lambda$ is $1$. In particular, every such value is at most $1$ and at least one graph, pair and eigenvalue attain $1$.",
+      "title": "Maximum edge derivative of a normalized-Laplacian eigenvalue (Albright et al., Conjecture 2.20)"
+    },
+    "zh": {
+      "contribution": "形式化用导数值集合包含 1 且每个成员均不超过 1 来刻画全局最大值。导数按式 (2.3) 对单个顶点对的特化定义，适用于任意正维数的完整特征空间。",
+      "credit": "猜想 2.20 由 Connor Albright、Kimberly P. Hadaway、Ari Holcombe Pomerance、Joel Jeffries、Kate J. Lorenzen 和 Abigail K. Nix 提出，图 5 给出原论文的取等例。引理 2.3 将正交基平均公式归于 Aksoy、Purvine 和 Young。固定的 Trureturing 声明给出完整的 Lean 证明。",
+      "motivation": "改变一个顶点对的权重会同时改变邻接矩阵与两个端点的度数。猜想要确定归一化拉普拉斯特征值的一阶增量在任意图阶和任意特征值上的最佳统一上界。",
+      "statement": "遍历所有有限连通无权简单图 $G$、互异顶点对 $\\{x,y\\}$ 和 $G$ 的归一化拉普拉斯矩阵的特征值 $\\lambda$，边导数 $\\partial_{\\{x,y\\}}\\lambda$ 的最大值为 $1$。也就是说，所有这些值均不超过 $1$，且存在一个图、一个顶点对和一个特征值使边导数等于 $1$。",
+      "title": "归一化拉普拉斯特征值边导数的最大值（Albright 等人的猜想 2.20）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190902-4701-AlbrightMaxNormalizedLaplacianEdgeDerivative",
+  "review_scope": {
+    "boundary_cases": "Order two is admitted. A singleton graph supplies no distinct pair. The edge and non-edge cases both have positive weighted degrees near zero.",
+    "correspondence": {
+      "conclusion": "IsGreatest albrightDerivativeValues 1 asserts attainment of one and the bound d ≤ 1 for every admissible derivative value d.",
+      "correspondence": "Unfolding the Lean scaled coordinates gives the two squared terms and the cross term with coefficient minus two. Both means include every basis vector exactly once.",
+      "definitions": "The formalization uses the symmetric pair perturbation and weighted row degrees, the entire unperturbed eigenspace, and the singleton average from Lemma 2.3.",
+      "hypotheses": "The finite simple unweighted graph is connected, the vertices are distinct, and the real eigenvalue has positive multiplicity. Both edges and non-edges are included.",
+      "reviewer": "site-review-RlE5s_pG3KRUazBgvDqe-z-bIYQpEFyhYnN0kFS99Yk",
+      "scope": "The conjecture asks for one attained maximum across graph orders. The independent Kemeny questions in Section 3 concern the derivative of a different quantity.",
+      "source_statement": "The six authors state Conjecture 2.20 in arXiv:2211.01495v2, Section 2.4, p. 14, text lines 921–925. The global maximum of the normalized-Laplacian eigenvalue edge derivative is one."
+    },
+    "dependencies": "The source scope uses Sections 1–2, Lemma 2.3 and the context of Theorem 2.19. Target.lean uses Mathlib. The later adapter projects the bound and witness from Trureturing result at 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "domains": "Any finite connected simple unweighted graph with distinct endpoints can be relabeled by Fin n with n at least two. Real symmetry gives real eigenvalues and full orthonormal bases.",
+    "nonvacuity": "The original Figure 5 degree-one non-adjacent twins give derivative one at a simple eigenvalue. The fixed result provides another attainment witness at the endpoints of pathGraph 3.",
+    "preparer": "site-publication-3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
+    "reviewer": "site-review-RlE5s_pG3KRUazBgvDqe-z-bIYQpEFyhYnN0kFS99Yk",
+    "source_sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41",
+    "target_digest": "e2be36f2b3ebb383f6be8c727af72e739e78dbf31ca4ce5c459e014ed5cd93cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Connor Albright",
+      "Kimberly P. Hadaway",
+      "Ari Holcombe Pomerance",
+      "Joel Jeffries",
+      "Kate J. Lorenzen",
+      "Abigail K. Nix"
+    ],
+    "locator": "arXiv:2211.01495v2, §2.4, Conjecture 2.20, printed and PDF p. 14. The derivative is defined in Lemma 2.3, equation (2.3), on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Albright, Hadaway, Pomerance, Jeffries, Lorenzen and Nix stated the conjecture. They attribute the eigenspace-average formula to Aksoy, Purvine and Young. Theorem 2.19 supplies the eigenvalue-dependent upper bound and Figure 5 gives an attaining example. Trureturing contributors proved the uniform upper bound in Lean and exhibited attainment on the three-vertex path.",
+    "revision": "3019c64d6901a40fd2a6027c6f6bfb9b2e0391d0",
+    "sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41"
+  },
+  "source_digest": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41",
+  "sources": {
+    "README.md": {
+      "sha256": "b7cd90c51ab98fad04729d7e56161ed2dacbeed94ad5f0d553d21dd0425f3e41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.Trace\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\n\nopen scoped BigOperators\n\n/-- Add the same weight to both adjacency entries for the chosen vertex pair. -/\nnoncomputable def albrightParamAdj {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (x y : Fin n) (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  G.adjMatrix ℝ + t • (Matrix.single x y 1 + Matrix.single y x 1)\n\n/-- Normalize using the row sums of the weighted adjacency matrix as degrees. -/\nnoncomputable def albrightNormLap {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))\n\n/-- The full eigenspace at the unperturbed matrix. -/\nnoncomputable abbrev albrightEigenspace {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (x y : Fin n) (lam : ℝ) :=\n  Module.End.eigenspace (albrightNormLap (albrightParamAdj G x y 0)).toEuclideanLin lam\n\n/-- Equation (2.3) of arXiv:2211.01495v2 for a single pair. -/\nnoncomputable def albrightEdgeDerivative {n k : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (x y : Fin n) (lam : ℝ)\n    (b : OrthonormalBasis (Fin k) ℝ (albrightEigenspace G x y lam)) : ℝ :=\n  (∑ i,\n    let u := WithLp.ofLp ((b i : albrightEigenspace G x y lam) : EuclideanSpace ℝ (Fin n))\n    let uₓ := u x / Real.sqrt (G.degree x)\n    let uᵧ := u y / Real.sqrt (G.degree y)\n    (1 - lam) * (uₓ ^ 2 + uᵧ ^ 2) - 2 * uₓ * uᵧ) / k\n\n/-- The possible derivative values for connected graphs and distinct vertex pairs. -/\ndef albrightDerivativeValues : Set ℝ :=\n  {d | ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (adj : DecidableRel G.Adj)\n      (x y : Fin n) (lam : ℝ) (k : ℕ),\n    2 ≤ n ∧ G.Connected ∧ x ≠ y ∧ 0 < k ∧\n    ∃ b : OrthonormalBasis (Fin k) ℝ (@albrightEigenspace n G adj x y lam),\n      @albrightEdgeDerivative n k G adj x y lam b = d}\n\n/-- Conjecture 2.20. The value 1 belongs to the set and bounds it above. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest albrightDerivativeValues 1\n",
+    "state": "preparing",
+    "target_digest": "e2be36f2b3ebb383f6be8c727af72e739e78dbf31ca4ce5c459e014ed5cd93cb"
+  },
+  "target_id": "proposition"
+}
